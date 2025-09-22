@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/32786d8990.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="./colorjoe/colorjoe.css">
+    <script src="./colorjoe/colorjoe.min.js"></script>   
+
+    <link rel="stylesheet" href="./draw.css"> 
+
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css">
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    
+    <title>Dessin</title>
+</head>
+<body>
+    <div class="app">
+       <div class="drawing-app">
+         <div class="tool-bar">
+            <ul class="icons">
+                <li
+                 data-tippy-content="Ajouter des formes"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-jelly fa-regular fa-star" id="shape"></i>
+                </li>
+
+                <li
+                 data-tippy-content="Crayon de dessin"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-solid fa-paintbrush on" id="brush"></i>
+                </li>
+
+                <li
+                 data-tippy-content="Crayons colorés"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-solid fa-palette" id="color"></i>
+                </li>
+
+                <li
+                 data-tippy-content="Annuler le changement"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-solid fa-rotate-left" id="undo"></i>
+                </li>
+
+                <li
+                 data-tippy-content="Gomme"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-solid fa-eraser" id="eraser"></i>
+                </li>
+
+                <li
+                 data-tippy-content="Nouvelle feuille"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-solid fa-file" id="newCanvas"></i>
+                </li>
+
+                <li
+                 data-tippy-content="Sauvegarder"
+                 data-tippy-theme="fancy"
+                 data-tippy-animation="fade"
+                 data-tippy-placement="right"
+                >
+                  <i class="fa-solid fa-floppy-disk" id="save"></i>
+                </li>
+            </ul>   
+         </div>
+         <div class="white-page">
+            <canvas style="background-color: #ffffff;" id="canvas"></canvas>
+         </div>
+         <div class="pop-up hidden">
+              <div class="color-picker-container hidden">
+                  <div class="joe-picker"></div> 
+                  <div class="palette">
+                    <p class="header current">#00ffbf</p>
+
+                    <div class="color current">
+                    </div>
+                    
+                    <div class="saved-color">
+                        <p class="header">Couleurs Sauvegardées</p>
+                        <div class="color">
+                        </div>
+
+                        <div class="color">
+                        </div>
+
+                        <div class="color">
+                        </div>
+
+                        <div class="color">
+                        </div>    
+                    </div>
+                    
+                </div>           
+                  
+              </div>
+              <div class="shape-container hidden">
+                <div class="selected-image">
+                   <?xml version="1.0"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg class="circle selected" height="512px" id="Layer_1" style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" width="512px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g><g><path d="M256,48C141.1,48,48,141.1,48,256s93.1,208,208,208c114.9,0,208-93.1,208-208S370.9,48,256,48z M256,446.7    c-105.1,0-190.7-85.5-190.7-190.7c0-105.1,85.5-190.7,190.7-190.7c105.1,0,190.7,85.5,190.7,190.7    C446.7,361.1,361.1,446.7,256,446.7z"/></g></g></svg>
+                   <label for="color-filler" id="fill-status" style="color: #ffffff; font-weight: 800;margin-right: 5px;font-size: 1.5em;font-family: inherit;">creux</label>
+                   <input type="checkbox"id="color-filler">
+                </div>
+                <div class="shape-options">
+                  <?xml version="1.0"?><svg class="rectangle" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="256" width="256"/><rect fill="none" height="160" rx="8" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" width="192" x="32" y="48"/></svg>
+                  <?xml version="1.0"?><svg class="triangle" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="256" width="256"/><path d="M114.2,40l-88,152A16,16,0,0,0,40,216H216a16,16,0,0,0,13.8-24l-88-152A15.9,15.9,0,0,0,114.2,40Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/></svg>
+                  <?xml version="1.0"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg class="heart selected" height="512px" id="Layer_1" style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" width="512px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M340.8,98.4c50.7,0,91.9,41.3,91.9,92.3c0,26.2-10.9,49.8-28.3,66.6L256,407.1L105,254.6c-15.8-16.6-25.6-39.1-25.6-63.9  c0-51,41.1-92.3,91.9-92.3c38.2,0,70.9,23.4,84.8,56.8C269.8,121.9,302.6,98.4,340.8,98.4 M340.8,83C307,83,276,98.8,256,124.8  c-20-26-51-41.8-84.8-41.8C112.1,83,64,131.3,64,190.7c0,27.9,10.6,54.4,29.9,74.6L245.1,418l10.9,11l10.9-11l148.3-149.8  c21-20.3,32.8-47.9,32.8-77.5C448,131.3,399.9,83,340.8,83L340.8,83z"/></svg>
+                  <?xml version="1.0"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg class="star" enable-background="new 0 0 128 128" height="128px" id="Layer_1" version="1.1" viewBox="0 0 128 128" width="128px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M91.046,111.818c-1.19,0-2.347-0.361-3.341-1.049C87.188,110.402,68.92,97.098,64,93.515L40.336,110.74  c-1.039,0.717-2.194,1.078-3.382,1.078c-3.228,0-5.854-2.636-5.854-5.877c0-0.639,0.114-1.305,0.339-1.98l0.038-0.105  c0.253-0.71,6.214-18.996,9.008-27.575c-7.342-5.364-23.014-16.808-23.653-17.25c-1.589-1.114-2.524-2.915-2.524-4.834  c0-3.305,2.608-5.994,5.815-5.994h29.346l8.933-27.59c0.687-2.446,2.998-4.207,5.599-4.207c2.604,0,4.915,1.762,5.622,4.283  l8.947,27.514h29.35c3.185,0,5.775,2.679,5.775,5.974c0,1.932-0.936,3.74-2.502,4.838c-0.671,0.463-16.339,11.903-23.678,17.265  c2.797,8.586,8.764,26.887,9.025,27.621c0.246,0.727,0.361,1.396,0.361,2.041C96.901,109.183,94.274,111.818,91.046,111.818z   M64,88.566l1.178,0.856c8.396,6.116,24.391,17.764,24.824,18.072c0.299,0.206,0.669,0.323,1.044,0.323  c1.023,0,1.855-0.842,1.855-1.877c0-0.209-0.045-0.447-0.133-0.709c-0.148-0.371-6.698-20.473-9.506-29.094l-0.449-1.378  l1.171-0.854c2.486-1.818,24.313-17.764,24.944-18.188c0.468-0.329,0.766-0.913,0.766-1.541c0-1.069-0.813-1.974-1.775-1.974H75.663  l-9.869-30.355c-0.252-0.894-0.964-1.441-1.794-1.441c-0.829,0-1.541,0.549-1.771,1.366l-9.85,30.431H20.123  c-0.984,0-1.815,0.914-1.815,1.994c0,0.617,0.298,1.193,0.797,1.543c0.6,0.403,22.425,16.349,24.911,18.167l1.171,0.854  l-0.449,1.379c-2.716,8.344-8.937,27.436-9.504,29.086h0.001c-0.089,0.267-0.134,0.508-0.134,0.717c0,1.035,0.831,1.877,1.854,1.877  c0.38,0,0.74-0.114,1.071-0.342L64,88.566z"/></svg>
+                </div>
+                
+              </div>
+              <div class="pencil-container hidden">
+                <div class="width-display">
+                  <i class="fa-solid fa-pencil" id="pen"></i>
+                </div>
+                <input type="range" min="1" max="30" value="5" id="pen-width">
+              </div>
+              <div class="eraser-container hidden">
+                <div class="width-display">
+                  <i class="fa-solid fa-eraser" id="wpen"></i>
+                </div>
+                <input type="range" min="1" max="30" value="5" id="wpen-width">
+              </div>
+              <div class="save-container hidden">
+                <img class="canvas-copy">
+                <div class="validator">
+                  <p>Voulez vous sauvegarder ce dessin?</p>
+                  <div class="button-container">
+                    <button id="yes">oui</button>
+                    <button id="no">non</button>
+                  </div>
+                </div>
+              </div>
+         </div>
+    </div>              
+    <script type="module" src="./content3.js"></script>            
+</body>
+</html>
